@@ -181,7 +181,7 @@ for omega_3 in omega_3s:
     # time step
     dt = 0.001
     # number of iterations
-    N = 1000000
+    N = 10000
     theta = theta_0
     p_theta = p_theta_0
     theta_dot = theta_dot_0
