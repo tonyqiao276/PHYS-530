@@ -156,10 +156,11 @@ df.to_csv(table_name, index=False)
 # for part 5
 i = 0
 colors =['tab:blue', 'tab:orange','tab:green']
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
 for omega_3 in omega_3s:
     df = pd.read_csv("Project Results/"+Method_Result+"/omega"+str(omega_3)+"N"+str(N)+"dt"+str(dt)+".csv")
-    fig = plt.figure()
-    ax = fig.add_subplot(111, projection='3d')
+
 
 
     x = np.sin(df['Theta'])*np.cos(df['Phi'])
@@ -168,18 +169,19 @@ for omega_3 in omega_3s:
 
 
     # Plot 3D line and scatter points
-    ax.plot(x, y, z, label='Spiral Path', c= colors[i])
+    ax.plot(x, y, z, c= colors[i], label = "\u03C9\u2083="+str(omega_3)+" rad/s")
 
-    ax.set_xlim(-1.1, 1.1)
-    ax.set_ylim(-1.1, 1.1)
-    ax.set_zlim(-1.1, 1.1)
-
-    ax.set_xlabel('x')
-    ax.set_ylabel('y')
-    ax.set_zlabel('z')
-    plt.title("Symmetry-Axis Unit Vector (\u03C9\u2083="+str(omega_3)+" rad/s)")
-
-    plt.savefig("Project Results/"+Method_Result+"omega3_"+str(omega_3)+"_3D.pdf")
-    plt.clf()
 
     i = i+1
+
+ax.set_xlim(-1.1, 1.1)
+ax.set_ylim(-1.1, 1.1)
+ax.set_zlim(-1.1, 1.1)
+
+ax.set_xlabel('x')
+ax.set_ylabel('y')
+ax.set_zlabel('z')
+plt.legend()
+plt.title("Symmetry-Axis Unit Vector")
+plt.savefig("Project Results/"+Method_Result+"3D.pdf")
+plt.clf()
