@@ -45,8 +45,12 @@ for value in values:
         angles = []
         if value[0] == 'Phi_mod':
             angles = np.mod(df['Phi']*(180/np.pi),360)
+            
+            plt.title(value[1]+" Comparison for Differing Spin Rates (mod 360\u00b0)")
         else:    
             angles = df[value[0]]*(180/np.pi)
+            
+            plt.title(value[1]+" Comparison for Differing Spin Rates")
         ax.plot(ts, angles, label="\u03C9\u2083="+str(omega_3)+" rad/s")
 
 
@@ -60,7 +64,6 @@ for value in values:
     plt.ylabel(value[2])
     secax = ax.secondary_yaxis('right', functions=(np.deg2rad, np.rad2deg))
     secax.set_ylabel(value[3])
-    plt.title(value[1]+" Comparison for Differing Spin Rates")
 
     #save results as a figure 
     plt.savefig("Project Results/"+Method_Result+value[0]+".pdf")
