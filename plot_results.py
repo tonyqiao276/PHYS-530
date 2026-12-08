@@ -161,14 +161,16 @@ i = 0
 colors =['tab:blue', 'tab:orange','tab:green']
 fig = plt.figure()
 ax = fig.add_subplot(111, projection='3d')
+i_ends = [1977, 1953, 3772]
+i_ends = [5001, 5001, 5001]
 for omega_3 in omega_3s:
     df = pd.read_csv("Project Results/"+Method_Result+"/omega"+str(omega_3)+"N"+str(N)+"dt"+str(dt)+".csv")
 
 
-
-    x = np.sin(df['Theta'])*np.cos(df['Phi'])
-    y = np.sin(df['Theta'])*np.sin(df['Phi'])
-    z = np.cos(df['Theta'])
+    i_end = i_ends[i]
+    x = np.sin(df['Theta'][:i_end])*np.cos(df['Phi'][:i_end])
+    y = np.sin(df['Theta'][:i_end])*np.sin(df['Phi'][:i_end])
+    z = np.cos(df['Theta'][:i_end])
 
 
     # Plot 3D line and scatter points

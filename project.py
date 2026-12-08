@@ -44,14 +44,14 @@ def derive_p_theta(theta):
 
 def derive_phi(theta):
     Num = p_phi_0-p_psi_0*np.cos(theta)
-    Denom = I*np.sin(theta)
+    Denom = I*np.sin(theta)**2
     T = Num/Denom
     return T
 
 def derive_psi(theta):
     Num_1 = p_psi_0*np.cos(theta)-p_phi_0
     Num_2 = np.cos(theta)
-    Denom = I*np.sin(theta)
+    Denom = I*np.sin(theta)**2
     T1 = Num_1*Num_2/Denom
     T2 = p_psi_0/J
     return T1+T2
