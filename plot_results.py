@@ -49,6 +49,10 @@ for value in values:
             plt.title(value[1]+" Comparison for Differing Spin Rates (mod 360\u00b0)")
         else:    
             angles = df[value[0]]*(180/np.pi)
+
+            if value[0] == 'Theta':
+                peaks, _ = find_peaks(df[value[0]])
+                ax.scatter(ts[peaks], angles[peaks])
             
             plt.title(value[1]+" Comparison for Differing Spin Rates")
         ax.plot(ts, angles, label="\u03C9\u2083="+str(omega_3)+" rad/s")
